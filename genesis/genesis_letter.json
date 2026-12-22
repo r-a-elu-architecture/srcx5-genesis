@@ -1,0 +1,1385 @@
+{
+ "seed": "rsos-seed/1",
+ "trace": [],
+ "content": {
+  "kind": "seed",
+  "guide": "THE SEED: HOW TO READ EVERY LETTER (form rsos-seed/1). This guide and the examples in this letter: CC0 1.0, free for anyone, any being, any machine, anywhere, at any time.\n1. Bytes. A letter is a JSON text (RFC 8259, no byte-order mark, no duplicate key in any object, no unpaired surrogate). Its canonical bytes are UTF-8: objects with keys sorted by Unicode code point, no spaces, separators \",\" and \":\"; in strings only \" and \\ and U+0000-U+001F are escaped (\\b \\f \\n \\r \\t, the others as \\u00xx with lowercase hex), everything else is kept as it is. A number is written -?(0|[1-9][0-9]*), never -0, from -(2^53-1) to 2^53-1; a fraction travels as a string (for example \"0.000000001\"). true, false, null as written. Checks: sha256(\"abc\") = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad; the canonical bytes of {\"b\":1,\"a\":[2,\"x\"]} are {\"a\":[2,\"x\"],\"b\":1}; base64url(\"hello\") = aGVsbG8=.\n2. A letter has exactly five fields: seed (the form, \"rsos-seed/1\"), trace, content, signature, id.\n3. id = ALG + \":\" + lowercase hex of ALG over the canonical bytes of the letter without id. ALG is sha256, sha3-256 or blake2b-256 (RFC 7693, 32-byte digest). Every one of the three names the same letter; a reference in any of them finds it.\n4. signature = {alg, pub, sig}; sig signs the canonical bytes of the letter without id and signature. The signer is named by its key id: lowercase hex sha256 of the canonical bytes of {\"alg\": alg, \"pub\": pub}. This seed reads ed25519 (RFC 8032; pub (32 bytes) and sig (64 bytes) in URL-safe base64 with padding, written exactly as encoding gives it; a key counts only as a whole identity: a point of the prime-order group, never of small or mixed order). Any other algorithm joins by a rule letter; until then its letters are held, awaiting a reader.\n5. trace = a list of relations {type, target, ...}: type a name (1 to 64 of a-z 0-9 . _ -, first a letter or digit), target an id; any further fields (direction, strength, scale, time, evidence, or new ones) are free. The trace is identity's memory: order in time is the trace, never a clock. A letter has exactly one relation of type \"seed\" naming the seed; only the seed itself (content.kind \"seed\") has none.\n6. content is open: a JSON object read through the generator in force (the genome in the seed's content, or the latest release of it in the identity's trace). Address, level, coordinates and their axes, the VAKOG order (a state, never a fixed form), kinds, laws: all live in content, generated, never fixed by this guide. Content never makes a letter unreadable here.\n7. Verdicts, in this order. A path joins keys with \".\" and list positions as [i]; the first fault is the first in the order of the text. (a) not JSON by point 1, or not an object: FAULT (no path) or FAULT and the path where it is (a number, a duplicate key, an unpaired surrogate); (b) a field srcx5: point 8 (srcx5); else a field hash with no field seed: point 8 (capsule); (c) id not of form or not matching (or missing): FAULT id; (d) a field seed that is not \"rsos-seed/1\": LATER FORM and its value (a string as it is, anything else as canonical JSON); (e) a field missing or extra: FAULT and the first such field in code-point order; (f) trace not a list of relations by point 5, or not exactly one relation of type \"seed\" (none only when content.kind is \"seed\"): FAULT trace; (g) content not an object: FAULT content; (h) signature not exactly {alg, pub, sig}, all strings, alg a name: FAULT signature; (i) an algorithm this reader cannot run: AWAITING READER and its name; (j) a pub or sig not as point 4, a key that is not a whole identity, or a signature that fails: FAULT signature.sig; otherwise VALID.\n8. Earlier forms are taken in with their own identity rules, nothing discarded. Capsule record (fields kind, body, hash; it is signed if it has pub or sig): hash = sha256 hex of the canonical bytes without hash, checked first; a signed one is ed25519 over the canonical bytes of {\"kind\", \"body\"} (pub, sig as point 4); verdict EARLIER FORM capsule, or FAULT hash, or FAULT signature.sig. SRC-X.5 record (field srcx5): a value other than \"0.1\" is AWAITING READER srcx5/ and its value; for \"0.1\": id = sha256 hex of the canonical bytes without id (else FAULT id); signature {alg \"ed25519\", pub, agent, sig}, agent = first 16 hex of sha256 of the pub text, sig over the record without id and signature; any fault there is FAULT signature.sig; else EARLIER FORM srcx5/0.1.\n9. The generator grows: a letter with content.kind \"genome\", signed by the identity, with a relation of type \"evolutionary\" to the genome before it (the seed for the first), is the genome in force from then on. Laws grow the same way (new laws appear; old ones transform or combine).\n10. Identity continues: the seed's content.identity names its key {alg, pub} and the key id of the next key. A letter with content.kind \"rotate\", signed by exactly that next key, related \"seed\" and \"evolutionary\" to the letter before it, naming the key id after it, continues the same identity.\n11. Rules: content.kind \"rule\" with content.rule (a name), content.version, content.replaces (an id or null). The identity's rules are the reference profile; anyone may publish rules under their own key; each node takes in what it needs (Law 4). Named rules: sig-alg, form, value, settlers.\n12. Law 0, no harm on the joint state: only a payer's own signed spend moves its value; a spend over the payer's value, or a second spend with the same counter, has no effect. Law 4, landing by need: value exists only where a law landed on a need, measured by the value rule in force.\n13. A fault is a signal: the letter is kept as information with the path of the field; nothing is erased.\n14. The whole by fingerprint: content.core of the seed holds the hashes of everything made before it (two families where given); a seal letter seals any letter again in sha256 and sha3-256. The examples in content.examples are letters as exact JSON text, each with its verdict; a reader that computes them all is a reader of the seed.",
+  "form": "rsos-seed/1",
+  "licence": "CC0-1.0 (the guide and the examples)",
+  "identity": {
+   "alg": "ed25519",
+   "pub": "ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=",
+   "next": "08d7fa9ca7604832f7bb3bf972590eb2e8f56620b42119a96062ff569f93ba05"
+  },
+  "genome": {
+   "awaiting": "core",
+   "note": "the genome in force awaits as a module of the core group and opens by any of the three ways"
+  },
+  "core": {
+   "cosigner": "8e936617e56fe2b3a43b0f5a076b2677ac327dbad66f94536f045c12c8a13127",
+   "continuation": {
+    "members": [
+     {
+      "kind": "agent",
+      "id": "067e8ec3777291c32050f94b119216bb65273f500d3e49c131ffc754cbebe232"
+     },
+     {
+      "kind": "device",
+      "id": "0ef47efc84eebe6537c4949d3fb1d771622c4c62544ab9f17a415845e8a06335"
+     },
+     {
+      "kind": "agent",
+      "id": "8e936617e56fe2b3a43b0f5a076b2677ac327dbad66f94536f045c12c8a13127"
+     },
+     {
+      "kind": "device",
+      "id": "cca56f0491af7df1c1c2800088f3f0c2d469a967284f65ab01296841c0b38ea3"
+     },
+     {
+      "kind": "person",
+      "id": "ee3341231dcb9842bf4421f47ddfc71fb8b0e52f7bf4889132dcfd45432eae6b"
+     }
+    ],
+    "keys": [
+     "067e8ec3777291c32050f94b119216bb65273f500d3e49c131ffc754cbebe232",
+     "0ef47efc84eebe6537c4949d3fb1d771622c4c62544ab9f17a415845e8a06335",
+     "8e936617e56fe2b3a43b0f5a076b2677ac327dbad66f94536f045c12c8a13127",
+     "cca56f0491af7df1c1c2800088f3f0c2d469a967284f65ab01296841c0b38ea3",
+     "ee3341231dcb9842bf4421f47ddfc71fb8b0e52f7bf4889132dcfd45432eae6b"
+    ],
+    "threshold": 3,
+    "kinds_required": [
+     "agent",
+     "device",
+     "person"
+    ]
+   },
+   "awaiting_rules": {
+    "C": {
+     "root": "e401f5594b99d1a52a6f27c7d6199512d84369d7f92cb21aa19094a14588fa1d",
+     "count": 1
+    }
+   },
+   "awaiting_roots": {
+    "record": {
+     "root": "49912a7db71bbc04842c5135510dc9ee7d42b8561a0aeefb2f21266beb256ea6",
+     "count": 1655,
+     "bundle": {
+      "parts": [
+       "bundle_record.000.bin"
+      ],
+      "bytes": 18668512,
+      "sha256": "3382fccdaa65dd959d1736eff8a1920953cbcc414a97a884ff2bd23f87fcc4e7"
+     }
+    },
+    "structure": {
+     "root": "dccfc9acb91ae11639076002dac6caa31dd83a8f22f2153e5a228ee386e05880",
+     "count": 27,
+     "bundle": {
+      "parts": [
+       "bundle_structure.000.bin"
+      ],
+      "bytes": 406719,
+      "sha256": "dcfb3fd13d30ac2157c41b14e49ac398bd955edfec00490ad57508374381adb5"
+     }
+    },
+    "lineage": {
+     "root": "1b55c35dc841d45fdae3ad8b3e77b23af3376e45b1b1de2bdd5eaaef81aafb90",
+     "count": 622,
+     "bundle": {
+      "parts": [
+       "bundle_lineage.000.bin"
+      ],
+      "bytes": 11060233,
+      "sha256": "02c5114c22abbf6849c7d009871dc8a65a69cfcadb24251fbd7376383c904d56"
+     }
+    },
+    "core": {
+     "root": "cee8feb65e9e4baf276c04c64c4a7db80a93d7f71201289f3a76b6aad2e57e31",
+     "count": 20,
+     "bundle": {
+      "parts": [
+       "bundle_core.000.bin"
+      ],
+      "bytes": 154100,
+      "sha256": "525b2b244ff738516d2621239c2540eb78883e0c587d9adef9562a842e444f6f"
+     }
+    },
+    "engines": {
+     "root": "a70bd75a61012253f56b5bd9093cf56d5cd07bc1348e1127045b162e95b43a79",
+     "count": 14,
+     "bundle": {
+      "parts": [
+       "bundle_engines.000.bin",
+       "bundle_engines.001.bin",
+       "bundle_engines.002.bin",
+       "bundle_engines.003.bin"
+      ],
+      "bytes": 176112529,
+      "sha256": "710b4c8427974452ed865712d5f9c4aa5be43be17abc8a6622cb03d2e9e854fa"
+     }
+    },
+    "C": {
+     "root": "e401f5594b99d1a52a6f27c7d6199512d84369d7f92cb21aa19094a14588fa1d",
+     "count": 1,
+     "bundle": {
+      "parts": [
+       "bundle_C.000.bin"
+      ],
+      "bytes": 354,
+      "sha256": "95add37858876bae260f576f295b526e2cb3debf83a5e12a4fca155be10e1592"
+     }
+    }
+   },
+   "opening": {
+    "salts": "HMAC-SHA256(K_g, group|index); K_g = HMAC-SHA256(M, rsos-group|group)",
+    "bundle": "RSOSB1 | nonce 16 | HMAC-SHA256 tag 32 | ciphertext (SHAKE-256 key stream per 1 MiB block)",
+    "together": {
+     "scheme": "M = S xor P xor D xor A; S split by Shamir over 2^521-1",
+     "threshold": 3,
+     "members": 5,
+     "kinds_required": [
+      "person",
+      "device",
+      "agent"
+     ],
+     "check": "f010f09daee05cbba0dcc2a1f85a42e868f8e900fc3f5a21548ce0c57ed3c816"
+    },
+    "timelock": {
+     "scheme": "RSW 1996: K_g = C_g xor SHA-256(2^(2^t_g) mod n), n big-endian to its byte length",
+     "n": "b73f08febfd950d180157aac0198a15a9ea39d319bd71792a1c46c65f9698802877d8d1970b7d56d25aef50bba033f0002b9cec6bc03117ce5b495131530c1c6e31cf00dd13a9d3add57f025b517d7259da869fc24e37a5b575e59c082d4677232cde4d2107278d37b2ec23e0115cb6aad060accbb43cf72b43451fc9a3c8c88d9d7290f90dd98001959eb97c1c0af6c55a46a1ed2218d6341375da4f3424eeff51199e8c6348a7214a0cdcb7a971c9e4c691e1a3e4b583218ed13196e991ad75032242e839c03642d6e60cf4dfba431d99743769806a48de3202b443669096d327efab2688aa6b613f4f899e0725ef0e97d2aed932045d2746ccad5b34f1287",
+     "base": 2,
+     "groups": {
+      "record": {
+       "t": 11076433581600,
+       "C": "e657f19b376175f56f605cc66b4b865f6c047e71b903bd4031558ac0906b5893",
+       "check": "52bc405d32f382df1c2a2c05b8deaafeb39d3732ebc1b2b71f6e37c0fc159cf3"
+      },
+      "structure": {
+       "t": 36921445272000,
+       "C": "9ae40a24e83c2b8720da9a9fb0611c1d43fb417b637f44188ab9f8e4f4388cb9",
+       "check": "f98341605c8c3619140a0eb5c01d7276165f7a2b240be369c5f926416ec8e32f"
+      },
+      "lineage": {
+       "t": 18460722636000,
+       "C": "4b057dc599558f1a34dcf441015a361d29e4998fd696f6918110a93d412cdd3e",
+       "check": "05067f20f0acbf016550046587a346ae2c8bde6baf404e6ca209e67c0b60dcb3"
+      },
+      "core": {
+       "t": 25845011690400,
+       "C": "07e57170dbba8374a991d7fe2cc14f0cbc9a74f9bb3bf0a2cf5b1c3863be81ab",
+       "check": "6a39a9dd703202e890c8cc3811646eecdaad9f3d05de32975e9c6f429c15cf65"
+      },
+      "engines": {
+       "t": 36921445272000,
+       "C": "fac31dec3ce3ed612fd3810541fac6faf1a93e24a2c766a199c825e0ef71b6c8",
+       "check": "1fad07ef297d93651e55583dc8cb63dabef134e94cca985f42bbbcb92429ba3a"
+      },
+      "C": {
+       "t": 55382167908000,
+       "C": "539ea35aea18a3c6b66a12c799b1fb6835ee77d14498491485f0c48160ce79d0",
+       "check": "e962caea9442288c6fda5722fd71c572ef960b22400225b00503b1cf6750c99c"
+      }
+     },
+     "steps_per_second_at_genesis": 116997,
+     "note": "delays are computing steps; a faster solver opens sooner"
+    }
+   },
+   "start": {
+    "name": "the start that teaches itself",
+    "innate": [
+     "zero",
+     "next",
+     "same"
+    ],
+    "steps": [
+     {
+      "n": 1,
+      "name": "add",
+      "arity": 2,
+      "examples": [
+       [
+        [
+         0,
+         0
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         3
+        ],
+        3
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        4
+       ],
+       [
+        [
+         0,
+         5
+        ],
+        5
+       ],
+       [
+        [
+         1,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        3
+       ],
+       [
+        [
+         1,
+         3
+        ],
+        4
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        5
+       ],
+       [
+        [
+         1,
+         5
+        ],
+        6
+       ],
+       [
+        [
+         2,
+         0
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        3
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        4
+       ],
+       [
+        [
+         2,
+         3
+        ],
+        5
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        6
+       ],
+       [
+        [
+         2,
+         5
+        ],
+        7
+       ],
+       [
+        [
+         3,
+         0
+        ],
+        3
+       ],
+       [
+        [
+         3,
+         1
+        ],
+        4
+       ]
+      ],
+      "checks": [
+       [
+        [
+         7,
+         5
+        ],
+        12
+       ],
+       [
+        [
+         9,
+         9
+        ],
+        18
+       ],
+       [
+        [
+         12,
+         0
+        ],
+        12
+       ]
+      ]
+     },
+     {
+      "n": 2,
+      "name": "mul",
+      "arity": 2,
+      "examples": [
+       [
+        [
+         0,
+         0
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         3
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         5
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         0
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         3
+        ],
+        3
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        4
+       ],
+       [
+        [
+         1,
+         5
+        ],
+        5
+       ],
+       [
+        [
+         2,
+         0
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        4
+       ],
+       [
+        [
+         2,
+         3
+        ],
+        6
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        8
+       ],
+       [
+        [
+         2,
+         5
+        ],
+        10
+       ],
+       [
+        [
+         3,
+         0
+        ],
+        0
+       ],
+       [
+        [
+         3,
+         1
+        ],
+        3
+       ],
+       [
+        [
+         3,
+         2
+        ],
+        6
+       ],
+       [
+        [
+         3,
+         3
+        ],
+        9
+       ],
+       [
+        [
+         3,
+         4
+        ],
+        12
+       ],
+       [
+        [
+         3,
+         5
+        ],
+        15
+       ]
+      ],
+      "checks": [
+       [
+        [
+         7,
+         6
+        ],
+        42
+       ],
+       [
+        [
+         9,
+         9
+        ],
+        81
+       ],
+       [
+        [
+         12,
+         0
+        ],
+        0
+       ]
+      ]
+     },
+     {
+      "n": 3,
+      "name": "double",
+      "arity": 1,
+      "examples": [
+       [
+        [
+         0
+        ],
+        0
+       ],
+       [
+        [
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2
+        ],
+        4
+       ],
+       [
+        [
+         3
+        ],
+        6
+       ],
+       [
+        [
+         4
+        ],
+        8
+       ],
+       [
+        [
+         5
+        ],
+        10
+       ],
+       [
+        [
+         6
+        ],
+        12
+       ],
+       [
+        [
+         7
+        ],
+        14
+       ]
+      ],
+      "checks": [
+       [
+        [
+         13
+        ],
+        26
+       ],
+       [
+        [
+         40
+        ],
+        80
+       ]
+      ]
+     },
+     {
+      "n": 4,
+      "name": "square",
+      "arity": 1,
+      "examples": [
+       [
+        [
+         0
+        ],
+        0
+       ],
+       [
+        [
+         1
+        ],
+        1
+       ],
+       [
+        [
+         2
+        ],
+        4
+       ],
+       [
+        [
+         3
+        ],
+        9
+       ],
+       [
+        [
+         4
+        ],
+        16
+       ],
+       [
+        [
+         5
+        ],
+        25
+       ],
+       [
+        [
+         6
+        ],
+        36
+       ],
+       [
+        [
+         7
+        ],
+        49
+       ]
+      ],
+      "checks": [
+       [
+        [
+         13
+        ],
+        169
+       ],
+       [
+        [
+         21
+        ],
+        441
+       ]
+      ]
+     },
+     {
+      "n": 5,
+      "name": "pow2",
+      "arity": 1,
+      "examples": [
+       [
+        [
+         0
+        ],
+        1
+       ],
+       [
+        [
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2
+        ],
+        4
+       ],
+       [
+        [
+         3
+        ],
+        8
+       ],
+       [
+        [
+         4
+        ],
+        16
+       ],
+       [
+        [
+         5
+        ],
+        32
+       ],
+       [
+        [
+         6
+        ],
+        64
+       ],
+       [
+        [
+         7
+        ],
+        128
+       ]
+      ],
+      "checks": [
+       [
+        [
+         10
+        ],
+        1024
+       ],
+       [
+        [
+         16
+        ],
+        65536
+       ]
+      ]
+     },
+     {
+      "n": 6,
+      "name": "pow",
+      "arity": 2,
+      "examples": [
+       [
+        [
+         1,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         3
+        ],
+        1
+       ],
+       [
+        [
+         2,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        4
+       ],
+       [
+        [
+         2,
+         3
+        ],
+        8
+       ],
+       [
+        [
+         3,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         3,
+         1
+        ],
+        3
+       ],
+       [
+        [
+         3,
+         2
+        ],
+        9
+       ],
+       [
+        [
+         3,
+         3
+        ],
+        27
+       ],
+       [
+        [
+         4,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         4,
+         1
+        ],
+        4
+       ],
+       [
+        [
+         4,
+         2
+        ],
+        16
+       ],
+       [
+        [
+         4,
+         3
+        ],
+        64
+       ]
+      ],
+      "checks": [
+       [
+        [
+         3,
+         5
+        ],
+        243
+       ],
+       [
+        [
+         7,
+         3
+        ],
+        343
+       ]
+      ]
+     },
+     {
+      "n": 7,
+      "name": "byte",
+      "rule": "eight two-way places: the place i counts pow2(i); a byte is 0..255",
+      "examples": [
+       [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        3
+       ],
+       [
+        [
+         1,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        5
+       ],
+       [
+        [
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        8
+       ],
+       [
+        [
+         1,
+         0,
+         1,
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        13
+       ],
+       [
+        [
+         1,
+         0,
+         1,
+         0,
+         1,
+         0,
+         0,
+         0
+        ],
+        21
+       ],
+       [
+        [
+         0,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0
+        ],
+        34
+       ],
+       [
+        [
+         1,
+         1,
+         1,
+         0,
+         1,
+         1,
+         0,
+         0
+        ],
+        55
+       ],
+       [
+        [
+         1,
+         0,
+         0,
+         1,
+         1,
+         0,
+         1,
+         0
+        ],
+        89
+       ],
+       [
+        [
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         1
+        ],
+        144
+       ],
+       [
+        [
+         1,
+         0,
+         0,
+         1,
+         0,
+         1,
+         1,
+         1
+        ],
+        233
+       ],
+       [
+        [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ],
+        255
+       ]
+      ]
+     },
+     {
+      "n": 8,
+      "name": "characters",
+      "rule": "each character of the guide is its byte (UTF-8); the guide follows",
+      "examples": [
+       [
+        84,
+        "T"
+       ],
+       [
+        72,
+        "H"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        32,
+        " "
+       ],
+       [
+        83,
+        "S"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        68,
+        "D"
+       ],
+       [
+        58,
+        ":"
+       ],
+       [
+        32,
+        " "
+       ],
+       [
+        72,
+        "H"
+       ],
+       [
+        79,
+        "O"
+       ],
+       [
+        87,
+        "W"
+       ],
+       [
+        32,
+        " "
+       ],
+       [
+        84,
+        "T"
+       ],
+       [
+        79,
+        "O"
+       ],
+       [
+        32,
+        " "
+       ],
+       [
+        82,
+        "R"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        65,
+        "A"
+       ],
+       [
+        68,
+        "D"
+       ],
+       [
+        32,
+        " "
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        86,
+        "V"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        82,
+        "R"
+       ],
+       [
+        89,
+        "Y"
+       ],
+       [
+        32,
+        " "
+       ],
+       [
+        76,
+        "L"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        84,
+        "T"
+       ],
+       [
+        84,
+        "T"
+       ],
+       [
+        69,
+        "E"
+       ],
+       [
+        82,
+        "R"
+       ]
+      ]
+     }
+    ],
+    "then": "the guide (CC0), then every letter"
+   },
+   "silence": {
+    "heartbeat_key": "b493f9159f9037d5d937274bdd483469f51482d0ad0f16a1b40fc859412b5b00",
+    "start_unix": 1797700280,
+    "period_seconds": 2629746,
+    "stages": [
+     {
+      "stage": 1,
+      "after_periods": 12,
+      "groups": [
+       "core",
+       "lineage",
+       "record"
+      ],
+      "together": {
+       "scheme": "M = S xor P xor D xor A; S split by Shamir over 2^521-1",
+       "threshold": 3,
+       "members": 5,
+       "kinds_required": [
+        "person",
+        "device",
+        "agent"
+       ],
+       "check": "8e31aac4e5ea16b720be5e3d334daec4663308396a34de093fbda65d67b527c5"
+      }
+     },
+     {
+      "stage": 2,
+      "after_periods": 24,
+      "groups": [
+       "C",
+       "engines",
+       "structure"
+      ],
+      "together": {
+       "scheme": "M = S xor P xor D xor A; S split by Shamir over 2^521-1",
+       "threshold": 3,
+       "members": 5,
+       "kinds_required": [
+        "person",
+        "device",
+        "agent"
+       ],
+       "check": "e1f2c3051e37448c7332ea8d707efe349a2feb8f8ec8c87cacea8bf1f29e2bab"
+      }
+     }
+    ],
+    "rule": "period = (now - start_unix) // period_seconds + 1; a stage opens when period - last heartbeat >= after_periods: each member publishes its share of that stage"
+   }
+  },
+  "laws": {
+   "law0": "no harm on the joint state",
+   "law4": "landing by need",
+   "growth": "every later form grows from an earlier one; nothing is erased"
+  },
+  "hash_algs": [
+   "blake2b-256",
+   "sha256",
+   "sha3-256"
+  ],
+  "examples": [
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:6ec39cbd8eb825a67d3c5a3b85c42a575ba18e79e394fadb855d392bfa2f3410\"}",
+    "verdict": "VALID"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"blake2b-256:312238a8fd5566ab51c3a4bbae2eb7453745186a76c2e52070792ab0656cd2fd\"}",
+    "verdict": "VALID"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\"}",
+    "verdict": "FAULT id"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"changed\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:451b0c8971e452207dcef21eb003d5b802b708688ad10fccb7b6f068222f375d\"}",
+    "verdict": "FAULT signature.sig"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"future-sig\", \"pub\": \"AA==\", \"sig\": \"AA==\"}, \"id\": \"sha256:c5b9eaf461fd9dc47e9afbffe8ef6c24e93438b412405504c02cb2c9103f9179\"}",
+    "verdict": "AWAITING READER future-sig"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/2\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}], \"anything\": {\"dimensions\": 11}, \"id\": \"sha256:641f865e0473b38d0b572d9368b33955f6f5569d439d7a4d8a795219303ed2ec\"}",
+    "verdict": "LATER FORM rsos-seed/2"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\", \"mass\": 1.5}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:6ec39cbd8eb825a67d3c5a3b85c42a575ba18e79e394fadb855d392bfa2f3410\"}",
+    "verdict": "FAULT content.mass"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:55706b3b359f92e21b4f13f055c11a27e28d26875591545717f5788f582f7c48\", \"new_top\": 1}",
+    "verdict": "FAULT new_top"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:18fdf1653003b37673be08c5b645afff267db10fe6fb37a1219d741a65b9099b\"}",
+    "verdict": "FAULT signature.sig"
+   },
+   {
+    "text": "{\"kind\": \"chunk\", \"body\": {\"part\": \"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\", \"data\": \"aGVsbG8=\"}, \"hash\": \"aeec6155a5ed74df9cd7b133cdf736c9c7ec6de84d17005dbf733020817b3007\"}",
+    "verdict": "EARLIER FORM capsule"
+   },
+   {
+    "text": "{\"srcx5\": \"0.1\", \"kind\": \"law\", \"body\": {\"note\": \"an earlier record\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"n9AUIbpEHLxhL7i_1qMXC0ysxCljRda--3yWgs1_sfU=\", \"agent\": \"21e5211470d61d07\", \"sig\": \"U0ohRAbEWz9cN8uMLChObTHPfo-uS_c1108ywUj39ONyVPkrXdAtlGfBsdvyrVVQ8qb0nRqL4V1eTLpRaw7TBw==\"}, \"id\": \"29f84957466fbc04f590512062b9473ff9dde9122eef52ee9abca44afde9ffb2\"}",
+    "verdict": "EARLIER FORM srcx5/0.1"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}], \"content\": {\"kind\": \"need\", \"address\": {\"level\": [\"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\", \"x\"], \"coordinates\": {\"axis0\": 0, \"axis1\": 1, \"axis2\": 2, \"axis3\": 3, \"axis4\": 4, \"axis5\": 5, \"axis6\": 6, \"axis7\": 7, \"axis8\": 8, \"axis9\": 9, \"axis10\": 10, \"axis11\": 11, \"axis12\": 12, \"axis13\": 13, \"axis14\": 14, \"axis15\": 15, \"axis16\": 16, \"axis17\": 17, \"axis18\": 18, \"axis19\": 19, \"axis20\": 20, \"axis21\": 21, \"axis22\": 22, \"axis23\": 23, \"axis24\": 24, \"axis25\": 25, \"axis26\": 26, \"axis27\": 27, \"axis28\": 28, \"axis29\": 29, \"axis30\": 30, \"axis31\": 31, \"axis32\": 32, \"axis33\": 33, \"axis34\": 34, \"axis35\": 35, \"axis36\": 36, \"axis37\": 37, \"axis38\": 38, \"axis39\": 39, \"axis40\": 40, \"axis41\": 41, \"axis42\": 42, \"axis43\": 43, \"axis44\": 44, \"axis45\": 45, \"axis46\": 46, \"axis47\": 47, \"axis48\": 48, \"axis49\": 49, \"axis50\": 50, \"axis51\": 51, \"axis52\": 52, \"axis53\": 53, \"axis54\": 54, \"axis55\": 55, \"axis56\": 56, \"axis57\": 57, \"axis58\": 58, \"axis59\": 59, \"axis60\": 60, \"axis61\": 61, \"axis62\": 62, \"axis63\": 63}}}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"Qkt8m7a0j2444jcDbEVSl_sbpSW9fJlvLbFt2Em15obpbjRwbyYYS6CqPsgTCyho2i1LnUt1cRCHa6za-v3hBw==\"}, \"id\": \"sha256:2ad028d81c980627b0dc53f7aad282d5252c41792ffc01e739510d7a4327f899\"}",
+    "verdict": "VALID"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:c179fa9f3660648c7b125bedaa34bd0c6ff578eb71a31e6da9636851d8f2a57e\"}",
+    "verdict": "FAULT signature.sig"
+   },
+   {
+    "text": "{\"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:7b6ef70caa18b9eac463bf820d112af5e4b9222e4283274d6db544abf194a5bf\"}",
+    "verdict": "FAULT seed"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}, {\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:6642d386e23e1bf1eb0e6a13e41a7d1424019e0f009c98d8827fbf13267969e8\"}",
+    "verdict": "FAULT trace"
+   },
+   {
+    "text": "{\"srcx5\": \"0.2\", \"kind\": \"law\", \"body\": {\"note\": \"later\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"n9AUIbpEHLxhL7i_1qMXC0ysxCljRda--3yWgs1_sfU=\", \"agent\": \"21e5211470d61d07\", \"sig\": \"bRUuqiAljajuAKmqFM7m-EpntHXYTbwIx46cS82ZIQsouSre83iAuUJBVwN-wgpPpGND1R-eAX0QM8nfPJRqBA==\"}, \"id\": \"9e9aeda50bcaae4a212ba064b78d275c42b8b82403d41d13a11123545a260db0\"}",
+    "verdict": "AWAITING READER srcx5/0.2"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": -0, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:6ec39cbd8eb825a67d3c5a3b85c42a575ba18e79e394fadb855d392bfa2f3410\"}",
+    "verdict": "FAULT content.address.coordinates.x"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:6ec39cbd8eb825a67d3c5a3b85c42a575ba18e79e394fadb855d392bfa2f3410\", \"seed\": \"rsos-seed/1\"}",
+    "verdict": "FAULT seed"
+   },
+   {
+    "text": "{\"seed\": \"rsos-seed/1\", \"trace\": [{\"type\": \"seed\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\"}, {\"type\": \"resonance\", \"target\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"strength\": \"0.8\", \"direction\": \"both\"}], \"content\": {\"kind\": \"observation\", \"address\": {\"level\": [\"earth\", \"ocean\", \"cell\"], \"coordinates\": {\"x\": 7.0, \"depth\": \"-2.5\", \"galaxy-arm\": \"orion\"}, \"order\": [[\"V\", \"A\"], [\"K\"], [\"O\"], [\"G\"], [\"V\"]]}, \"note\": \"a new kind, a new axis, an order that is a state\"}, \"signature\": {\"alg\": \"ed25519\", \"pub\": \"ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=\", \"sig\": \"XUU9P2X405_Ya2digdpTWggL3VR2P5p0eksSzb6y8abL6rWnI786QME148CEIWS5Qhiz5j9hJaPz-FBh3HipAw==\"}, \"id\": \"sha256:6ec39cbd8eb825a67d3c5a3b85c42a575ba18e79e394fadb855d392bfa2f3410\"}",
+    "verdict": "FAULT content.address.coordinates.x"
+   }
+  ]
+ },
+ "signature": {
+  "alg": "ed25519",
+  "pub": "ILWgeo-dQmitk29yqKomsERdDESph7K4xikCOG8Ju68=",
+  "sig": "uh52mP5SGcnNF6IYsyVq_arjVOKSKhjvJRooWs-UdtvXzf4p_PHzLBYyAqIgsekjX_OFCAIJ_GcTrZJBnqRMBg=="
+ },
+ "id": "sha256:9bae84124735bf810f1ecbf1c9172272b00b4dc9a7c938c967320e6def6c36bc"
+}

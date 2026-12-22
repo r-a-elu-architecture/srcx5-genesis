@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use or refer to this work, please cite it as below. Check any copy against SHA256SUMS."
+title: "SRC-X.5 genesis"
+abstract: "The genesis of the SRC-X.5 network: a seed of self-verifying signed letters, the genesis quark that carries the whole by fingerprint, a reading kit in Python, JavaScript and C, and the sealed-prediction evidence of 8 December 2026."
+authors:
+  - name: "R. A. Elu"
+    orcid: "https://orcid.org/0009-0000-1456-2467"
+version: "genesis-1"
+date-released: "2026-12-22"
+license:
+  - "CC-BY-4.0"
+  - "CC0-1.0"
+  - "Apache-2.0"
+repository-code: "https://github.com/r-a-elu-architecture/srcx5-genesis"
+doi: "10.5281/zenodo.25526170"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25526170"
+    description: "The whitepaper and this release on Zenodo"
+  - type: other
+    value: "sha256:9bae84124735bf810f1ecbf1c9172272b00b4dc9a7c938c967320e6def6c36bc"
+    description: "The genesis id (the seed letter's fingerprint), anchored in Bitcoin on 19 December 2026"
+keywords:
+  - verifiable computation
+  - preregistration
+  - content addressing
+  - reproducibility
